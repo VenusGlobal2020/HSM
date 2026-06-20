@@ -22,10 +22,10 @@ await connectDB();
 
 const run = async () => {
     const masterUsername = process.env.MASTER_USERNAME || 'master';
-    const masterPassword = process.env.MASTER_PASSWORD || 'ChangeMe@123';
+    const masterPassword = process.env.MASTER_PASSWORD || 'venus@1978@';
 
     const masterAdminUsername = process.env.MASTER_ADMIN_USERNAME || 'master_admin';
-    const masterAdminPassword = process.env.MASTER_ADMIN_PASSWORD || 'ChangeMe@456';
+    const masterAdminPassword = process.env.MASTER_ADMIN_PASSWORD || '123456789';
 
     const expiryDate = new Date();
     expiryDate.setFullYear(expiryDate.getFullYear() + 30);
