@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/500.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+/* Manual, class-based dark mode (`.dark` on <html>) instead of relying on
+   the OS `prefers-color-scheme`, so the in-app theme toggle works. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===========================================================
+   HSM Design Tokens
+   A graphite / ledger-paper neutral palette with a single warm
+   "official seal" amber accent - deliberately restrained so the
+   amber reads as a signal (status, action) rather than wallpaper.
+   =========================================================== */
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+
+  /* Amber "seal" accent */
+  --color-accent-50: #FBF3E7;
+  --color-accent-100: #F5E2C4;
+  --color-accent-200: #EBC78D;
+  --color-accent-300: #DFA958;
+  --color-accent-400: #D08B30;
+  --color-accent-500: #C2700B;
+  --color-accent-600: #9C5A09;
+  --color-accent-700: #784408;
+  --color-accent-800: #573009;
+  --color-accent-900: #3D2208;
+
+  /* Graphite / ink neutrals */
+  --color-ink-50: #F6F7F9;
+  --color-ink-100: #EAECF0;
+  --color-ink-200: #D2D6DE;
+  --color-ink-300: #AEB5C2;
+  --color-ink-400: #828AA0;
+  --color-ink-500: #626A80;
+  --color-ink-600: #4C5366;
+  --color-ink-700: #3A4051;
+  --color-ink-800: #262E3A;
+  --color-ink-900: #1B212B;
+  --color-ink-950: #11151D;
+
+  /* Ledger paper (light mode surface) */
+  --color-paper-50: #FDFCFA;
+  --color-paper-100: #F7F4ED;
+  --color-paper-200: #F0EADC;
+
+  /* Status colors - muted, "stamp ink" tones rather than candy bright */
+  --color-success-500: #2F7A4D;
+  --color-success-600: #245F3C;
+  --color-danger-500: #B43A3A;
+  --color-danger-600: #8F2E2E;
+  --color-info-500: #3E6B96;
+  --color-info-600: #325577;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-900 dark:bg-ink-950 dark:text-ink-100;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    @apply bg-accent-200 text-ink-900;
+  }
+
+  /* Visible keyboard focus everywhere, respecting accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Recurring "case tag" treatment used for HS numbers / case IDs -
+     a monospace, slightly tracked-out badge that reads like a stamped
+     file reference rather than a generic pill. */
+  .case-tag {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* Custom scrollbar - subtle, themed */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+  .dark .scrollbar-thin {
+    scrollbar-color: var(--color-ink-700) transparent;
+  }
+}
+
+.face-scan-icon {
+  animation: faceScan 1.6s ease-in-out infinite;
+}
+
+@keyframes faceScan {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
