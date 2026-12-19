@@ -1,4 +1,4 @@
-bind = "127.0.0.1:4016"
+bind = "127.0.0.1:4007"
 
 workers = 2
 worker_class = "uvicorn.workers.UvicornWorker"
